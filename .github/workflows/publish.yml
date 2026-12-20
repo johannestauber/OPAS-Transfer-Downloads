@@ -61,25 +61,31 @@ jobs:
           fi
           gh release create "$tag" "dist/OPAS_Transfer_${version}_Windows.zip" --target "$GITHUB_SHA" --title "OPAS Transfer $version" --notes-file RELEASE-NOTES.md --latest
           gh release view "$tag" --json url,tagName,isDraft,assets
-      - name: Update-Abfrage und Download ohne Anmeldung prüfen
-        shell: bash
+  verify:
+    needs: publish
+    permissions:
+      contents: read
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Öffentliche Update-Abfrage und SHA-256 ohne Zugangsdaten
+        shell: pwsh
         run: |
-          set -euo pipefail
-          version="$(tr -d '\r\n' < release-version.txt)"
-          digest="$(tr -d '\r\n' < package/sha256.txt)"
-          api="https://api.github.com/repos/$GITHUB_REPOSITORY/releases"
-          curl --fail --silent --show-error --retry 2 --max-time 60 -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' -H "User-Agent: OPAS-Transfer/$version" "$api/latest" -o "$RUNNER_TEMP/public-release.json"
-          python3 - "$RUNNER_TEMP/public-release.json" "$version" "$digest" <<'PY'
-          import json,sys,pathlib
-          p,v,d=sys.argv[1:]
-          r=json.load(open(p))
-          assert r['tag_name']=='v'+v and not r['draft'] and not r['prerelease']
-          a=[x for x in r['assets'] if x['name']==f'OPAS_Transfer_{v}_Windows.zip']
-          assert len(a)==1 and a[0]['state']=='uploaded' and a[0]['digest']=='sha256:'+d
-          pathlib.Path(p+'.id').write_text(str(a[0]['id']))
-          print('PASS: latest stable release readable without account/token')
-          PY
-          asset="$(cat "$RUNNER_TEMP/public-release.json.id")"
-          curl --fail --silent --show-error --location --retry 2 --max-time 120 -H 'Accept: application/octet-stream' -H 'X-GitHub-Api-Version: 2022-11-28' -H "User-Agent: OPAS-Transfer/$version" "$api/assets/$asset" -o "$RUNNER_TEMP/public-package.zip"
-          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/public-package.zip" | sha256sum -c -
-          echo "PASS: public binary download without authentication, SHA-256 matches"
+          $ErrorActionPreference='Stop'
+          $v=(Get-Content -Raw release-version.txt).Trim()
+          $digest=(Get-Content -Raw package/sha256.txt).Trim()
+          $api="https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
+          $headers=@{'User-Agent'='OPAS-Transfer/1.6.1';'Accept'='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
+          $r=Invoke-RestMethod "$api/latest" -Headers $headers -TimeoutSec 30 -MaximumRetryCount 2 -RetryIntervalSec 5
+          if($r.tag_name -ne "v$v" -or $r.draft -or $r.prerelease){throw 'Version nicht aktuell'}
+          $a=@($r.assets | Where-Object { $_.name -eq "OPAS_Transfer_${v}_Windows.zip" })
+          if($a.Count -ne 1 -or $a[0].digest -ne "sha256:$digest" -or $a[0].state -ne 'uploaded'){throw 'Ungültige Paketdaten'}
+          Write-Host "PASS public metadata $v"
+          $headers.Accept='application/octet-stream'
+          $zip=Join-Path $env:RUNNER_TEMP 'opas-check.zip'
+          Invoke-WebRequest "$api/assets/$($a[0].id)" -Headers $headers -OutFile $zip -TimeoutSec 90 -MaximumRetryCount 2 -RetryIntervalSec 5
+          if((Get-FileHash $zip -Algorithm SHA256).Hash -ne $digest -or (Get-Item $zip).Length -ne $a[0].size){throw 'Paket weicht ab'}
+          Write-Host "PASS public Windows download $v without token, SHA-256 $digest"
