@@ -1,4 +1,5 @@
-OPAS Transfer 1.6.4
-• „Nur FW + DF TZ“ markiert neue Freiwünsche und Teilzeit-Freitage in freien OPAS-Zellen.
-• Einträge und Terminarten im Abgleich gezielt auswählen. Allgemeines Dienstfrei bleibt beim Orchesterbüro.
-• Hinweise und Beispiele in Kapitel 11 des Handbuchs.
+OPAS Transfer 1.6.5
+• Freiwünsche und Dienstfrei Teilzeit lassen sich auch bei fehlenden Kalendertagen für eindeutig zugeordnete Termine vormerken.
+• Das Hauptfenster merkt sich beim Schließen seine Größe und startet auf Wunsch wieder maximiert.
+• Beim Öffnen passt sich das Fenster an den verfügbaren Bildschirmplatz an.
+• Die Breite des Abgleichs bleibt separat gespeichert. Details stehen in Kapitel 4.
