@@ -1,0 +1,34 @@
+name: Öffentlichen Update-Download prüfen
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-download.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Öffentliche Update-Abfrage und SHA-256 ohne Zugangsdaten
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $v=(Get-Content -Raw release-version.txt).Trim()
+          $digest=(Get-Content -Raw package/sha256.txt).Trim()
+          $api="https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases"
+          $headers=@{'User-Agent'='OPAS-Transfer/1.6.0';'Accept'='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
+          $r=Invoke-RestMethod "$api/latest" -Headers $headers -TimeoutSec 30
+          if($r.tag_name -ne "v$v" -or $r.draft -or $r.prerelease){throw 'Version nicht aktuell'}
+          $a=@($r.assets | Where-Object { $_.name -eq "OPAS_Transfer_${v}_Windows.zip" })
+          if($a.Count -ne 1 -or $a[0].digest -ne "sha256:$digest" -or $a[0].state -ne 'uploaded'){throw 'Ungültige Paketdaten'}
+          Write-Host "PASS public metadata $v"
+          $headers.Accept='application/octet-stream'
+          $zip=Join-Path $env:RUNNER_TEMP 'opas-check.zip'
+          Invoke-WebRequest "$api/assets/$($a[0].id)" -Headers $headers -OutFile $zip -TimeoutSec 90
+          if((Get-FileHash $zip -Algorithm SHA256).Hash -ne $digest -or (Get-Item $zip).Length -ne $a[0].size){throw 'Paket weicht ab'}
+          Write-Host "PASS public Windows download $v without token, SHA-256 $digest"
