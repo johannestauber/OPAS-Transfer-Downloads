@@ -1,4 +1,3 @@
-OPAS Transfer 1.6.10
-• Unter Hilfe → Problem melden kannst du eine Nachricht an Johannes Tauber vorbereiten.
-• Prüfe den technischen Bericht und die letzte Fehlermeldung. Auf Wunsch kannst du die aktuelle Ansicht oder eine eigene Datei hinzufügen.
-• Füge die vorbereiteten Anhänge mit Strg + V ins E-Mail-Programm ein. Du entscheidest selbst über den Versand.
+OPAS Transfer 1.6.11
+• Unter „Hilfe → Was ist neu?“ findest du die Änderungen der letzten Versionen, beginnend mit der neuesten. Die Übersicht funktioniert auch offline.
+• Die automatische Bildschirmaufnahme wurde aus beiden Meldefenstern entfernt. Eigene Dateien kannst du weiterhin über „Datei hinzufügen“ auswählen.
