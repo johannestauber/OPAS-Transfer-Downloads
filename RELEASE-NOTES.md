@@ -1,4 +1,4 @@
-OPAS Transfer 1.6.9
-• Mit dem Mond neben dem Logo schaltest du den Dunkelmodus ein. Die Sonne schaltet zurück. Deine Wahl bleibt beim nächsten Start erhalten.
-• Der Wechsel wirkt sofort im Abgleich und in der eingebetteten OPAS-Ansicht. Er lädt den Dienstplan nicht neu.
-• Die farbigen Dienstplanfelder behalten ihre Bedeutung. Die Darstellung in anderen Browsern bleibt unverändert.
+OPAS Transfer 1.6.10
+• Unter Hilfe → Problem melden kannst du eine Nachricht an Johannes Tauber vorbereiten.
+• Prüfe den technischen Bericht und die letzte Fehlermeldung. Auf Wunsch kannst du die aktuelle Ansicht oder eine eigene Datei hinzufügen.
+• Füge die vorbereiteten Anhänge mit Strg + V ins E-Mail-Programm ein. Du entscheidest selbst über den Versand.
