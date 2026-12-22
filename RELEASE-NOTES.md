@@ -1,4 +1,4 @@
-OPAS Transfer 1.6.8
-• Steht in OPAS ein Freiwunsch und im Dienstbuch ein Kreis für Dienstfrei Teilzeit, kannst du pro Person und Tag entscheiden, welcher Stand gelten soll.
-• Wähle alle betroffenen Tage gemeinsam aus oder entscheide einzeln. Ohne Auswahl bleibt der Freiwunsch erhalten.
-• Nur vollständig zugeordnete, bearbeitbare Tage sind auswählbar. Speichern erfolgt weiterhin von Hand in OPAS.
+OPAS Transfer 1.6.9
+• Mit dem Mond neben dem Logo schaltest du den Dunkelmodus ein. Die Sonne schaltet zurück. Deine Wahl bleibt beim nächsten Start erhalten.
+• Der Wechsel wirkt sofort im Abgleich und in der eingebetteten OPAS-Ansicht. Er lädt den Dienstplan nicht neu.
+• Die farbigen Dienstplanfelder behalten ihre Bedeutung. Die Darstellung in anderen Browsern bleibt unverändert.
