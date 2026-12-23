@@ -1,3 +1,4 @@
-OPAS Transfer 1.6.11
-• Unter „Hilfe → Was ist neu?“ findest du die Änderungen der letzten Versionen, beginnend mit der neuesten. Die Übersicht funktioniert auch offline.
-• Die automatische Bildschirmaufnahme wurde aus beiden Meldefenstern entfernt. Eigene Dateien kannst du weiterhin über „Datei hinzufügen“ auswählen.
+OPAS Transfer 1.6.12
+• „Kalender importieren“ öffnet den Kalender in OPAS Online und startet „Cal Export“. Wähle den Zeitraum und bestätige mit OK. Die Vorschau öffnet sich automatisch.
+• Mit „ICS manuell“ kannst du weiterhin eine vorhandene Kalenderdatei öffnen.
+• Du entscheidest in der Vorschau, welche Termine ins Dienstbuch kommen. Eigene Bezeichnungen bleiben erhalten, wenn „Titel abgleichen“ ausgeschaltet ist.
