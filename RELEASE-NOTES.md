@@ -1,2 +1,2 @@
-OPAS Transfer 1.6.19
-• Dienstbücher mit zwei oder drei gespeicherten Druckern werden beim Abgleich und Kalenderimport erkannt. Ein Wechsel des Rechners konnte zuvor die Meldung „Unbekannte Anzahl von Musikerspalten“ auslösen.
+OPAS Transfer 1.6.20
+• Der Dienstplanabgleich und der Kalenderimport lesen die Druckerliste aus Dienstbuch 12.2 jetzt auch dann, wenn kein Drucker, nur einer oder mehr als drei gespeichert sind.
