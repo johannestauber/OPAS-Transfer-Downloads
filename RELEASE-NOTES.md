@@ -1,3 +1,2 @@
-OPAS Transfer 1.6.18
-• „Speicherstand prüfen“ zeigt Datum, Uhrzeit und Titel über die ganze Breite. Aufeinanderfolgende Abweichungen zum selben Termin stehen gemeinsam darunter.
-• Auf kleinen Bildschirmen rückt der Prüfhinweis in eine eigene Zeile. Soll und OPAS bleiben direkt vergleichbar.
+OPAS Transfer 1.6.19
+• Dienstbücher mit zwei oder drei gespeicherten Druckern werden beim Abgleich und Kalenderimport erkannt. Ein Wechsel des Rechners konnte zuvor die Meldung „Unbekannte Anzahl von Musikerspalten“ auslösen.
