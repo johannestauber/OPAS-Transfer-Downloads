@@ -1,2 +1,2 @@
-OPAS Transfer 1.6.28
-• In „Kalender prüfen“ kannst du jetzt auch Hinweise ohne OPAS-Gegenstück und Sonderzeilen anhaken und mehrere Hinweise auf einmal ignorieren. Das Dienstbuch bleibt dabei unverändert.
+OPAS Transfer 1.6.29
+• Nicht zugeordnete Aushilfen mit Dienst oder Ersatzdienst erscheinen unter „Orchesterbüro“. Auf Wunsch kannst du pro Spalte Kontaktdaten für den E-Mail-Entwurf ergänzen.
