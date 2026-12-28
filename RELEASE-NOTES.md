@@ -1,4 +1,7 @@
-OPAS Transfer 1.6.22
-• Unter „Einstellungen → Nutzungsdauer“ kannst du die Zeiterfassung auf jedem Rechner einschalten. Das Programm zeigt Laufzeit und aktive Nutzung getrennt an.
-• Im selben synchronisierten Dienstbuchordner werden überlappende Zeiten nur einmal gezählt. Die Monatsübersicht lässt sich als CSV für Excel speichern.
-• „Gesamt zurücksetzen“ startet beide Gesamtzähler neu. Die bisherigen Monate bleiben erhalten.
+OPAS Transfer 1.6.25
+
+Neu seit der öffentlichen Version 1.6.22
+
+• „Kalender prüfen“ (Strg+Umschalt+J) vergleicht den OPAS-Kalender mit dem gemerkten Dienstbuch. Standardmäßig werden nach der Anmeldung die nächsten 90 Tage bis zum letzten angelegten Tag geprüft. Unter Einstellungen → Kalenderprüfung lassen sich Zeitraum und Häufigkeit ändern.
+• „Konflikte lösen“ im Kalenderimport hilft bei verlegten Terminen und geänderten Terminarten. Bitte die Zuordnung vor dem Speichern prüfen.
+• Angehakte Änderungen lassen sich direkt aus der Übersicht speichern. „Vorher Sicherung erstellen“ ist vorausgewählt. Ohne Haken wird ebenfalls gespeichert. Das Entfernen eines Termins muss weiterhin separat bestätigt werden.
