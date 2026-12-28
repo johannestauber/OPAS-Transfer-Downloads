@@ -1,7 +1,7 @@
-OPAS Transfer 1.6.25
+OPAS Transfer 1.6.27
 
-Neu seit der öffentlichen Version 1.6.22
+Änderungen seit 1.6.25
 
-• „Kalender prüfen“ (Strg+Umschalt+J) vergleicht den OPAS-Kalender mit dem gemerkten Dienstbuch. Standardmäßig werden nach der Anmeldung die nächsten 90 Tage bis zum letzten angelegten Tag geprüft. Unter Einstellungen → Kalenderprüfung lassen sich Zeitraum und Häufigkeit ändern.
-• „Konflikte lösen“ im Kalenderimport hilft bei verlegten Terminen und geänderten Terminarten. Bitte die Zuordnung vor dem Speichern prüfen.
-• Angehakte Änderungen lassen sich direkt aus der Übersicht speichern. „Vorher Sicherung erstellen“ ist vorausgewählt. Ohne Haken wird ebenfalls gespeichert. Das Entfernen eines Termins muss weiterhin separat bestätigt werden.
+- Während der Kalenderprüfung und des Kalenderimports kannst du im OPAS-Kalender und in der Diensteinteilung weiterblättern. Deine Auswahl bleibt erhalten. Mit „Kalender prüfen“ oder Strg+Umschalt+J holst du die laufende Prüfung wieder nach vorn.
+- Nach einem Monatswechsel wartet Transfer, bis die OPAS-Ansicht bereit ist. Du kannst die Prüfung auch aus dem geöffneten Kalender starten.
+- Wenn der automatische Abruf scheitert, zeigt Transfer den Grund oder den letzten Schritt an. Über „Erneut versuchen“ kannst du den Abruf direkt wiederholen.
